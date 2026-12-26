@@ -117,6 +117,7 @@ The lessons do not send real example requests.
 - [Part 16](https://shrek696.github.io/DuckExplains-16/): dependencies, package managers, builds, testing and releases
 - [Part 18](https://shrek696.github.io/DuckExplains-18/): how databases work
 - [Part 19](https://shrek696.github.io/DuckExplains-19/): how the internet works
+- [Part 20](https://shrek696.github.io/DuckExplains-20/): how operating systems work
 - [Part 21](https://shrek696.github.io/DuckExplains-21/): cybersecurity, assets, threats, vulnerabilities and risk
 - [Part 22](https://shrek696.github.io/DuckExplains-22/): malware, viruses, Trojans, ransomware and spyware
 
