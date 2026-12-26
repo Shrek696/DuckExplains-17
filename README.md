@@ -115,6 +115,7 @@ The lessons do not send real example requests.
 - [Part 15](https://shrek696.github.io/DuckExplains-15/): programming languages,
   source code, compilers, interpreters and machine code
 - [Part 16](https://shrek696.github.io/DuckExplains-16/): dependencies, package managers, builds, testing and releases
+- [Part 18](https://shrek696.github.io/DuckExplains-18/): how databases work
 
 ---
 
