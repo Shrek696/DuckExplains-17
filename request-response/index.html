@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        The duck wants fries
+  5. Card 2        Response = the answer that comes back
+  6. Card 3        What would you like?
+  7. Card 4        GET or POST?
+  8. Card 5        The browser receives a page. What arrived?
+  9. Card 6        Request asks. Response answers.
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What are requests and responses? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What are requests and responses?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+
+    <symbol id="arrow" viewBox="0 0 100 100"><path d="M10 50H86M58 20L88 50L58 80" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="burger" viewBox="0 0 100 100"><path d="M10 72H90V80Q90 94 76 94H24Q10 94 10 80Z" fill="#cf8a48"/><path d="M10 80Q50 90 90 80Q90 94 76 94H24Q10 94 10 80Z" fill="#000" opacity=".17"/><rect x="6" y="59" width="88" height="17" rx="8.5" fill="#8f4a1c"/><path d="M10 55H90L74 60L62 71L49 60Z" fill="#ffd91a"/><path d="M9 52Q16 60 23 52T37 52T51 52T65 52T79 52T91 52" fill="none" stroke="#4fdc6b" stroke-width="10" stroke-linecap="round"/><path d="M8 46C8 20 27 7 50 7C73 7 92 20 92 46Q92 49 88 49H12Q8 49 8 46Z" fill="#cf8a48"/><path d="M8.5 38Q50 48 91.5 38Q92 42 92 46Q92 49 88 49H12Q8 49 8 46Q8 42 8.5 38Z" fill="#000" opacity=".13"/><path d="M41 19L46 17M58 25L63 26M72 21L76 24M46 32L51 31M72 35L76 34" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 33C21 24 26 19 32 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></symbol>
+    <symbol id="chef" viewBox="-15 -56 270 270"><use href="#duck" x="0" y="-26" width="240" height="236.0"/><path d="M100 98Q142 122 186 96L190 108Q146 134 98 112Z" fill="#ff4438"/><path d="M118 116L108 144L128 134L140 146L136 118Z" fill="#ff4438"/><path d="M118 116L136 118L138 130Q126 128 115 124Z" fill="#000" opacity=".17"/><path d="M112 30C92 26 88 -2 108 -8C108 -30 134 -40 146 -28C160 -44 188 -32 186 -12C206 -6 204 24 184 28L183 46Q148 34 113 48Z" fill="#fff"/><path d="M112 30Q148 18 184 28L183 46Q148 34 113 48Z" fill="#b9bcc4"/><path d="M132 10L130 -6M150 6V-10M168 8L171 -8" stroke="#b9bcc4" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="counter" viewBox="0 0 100 100"><path d="M10 36H22V91Q22 95 18 95H14Q10 95 10 91ZM78 36H90V91Q90 95 86 95H82Q78 95 78 91Z" fill="#8f4a1c"/><path d="M20 36H80V50H20Z" fill="#cf8a48"/><path d="M10 36H90V41H10Z" fill="#000" opacity=".25"/><path d="M10 86H22V91Q22 95 18 95H14Q10 95 10 91ZM78 86H90V91Q90 95 86 95H82Q78 95 78 91Z" fill="#000" opacity=".17"/><rect x="42" y="42" width="16" height="4" rx="2" fill="#4a2810"/><rect x="1" y="25" width="98" height="12" rx="4" fill="#eab474"/><path d="M1 32H99V33Q99 37 95 37H5Q1 37 1 33Z" fill="#000" opacity=".17"/><path d="M1 31Q1 25 7 25H17.3V48A8.17 7 0 0 1 1 48Z" fill="#ff4438"/><path d="M17.3 25H33.7V48A8.17 7 0 0 1 17.3 48Z" fill="#fff"/><path d="M33.7 25H50.0V48A8.17 7 0 0 1 33.7 48Z" fill="#ff4438"/><path d="M50.0 25H66.3V48A8.17 7 0 0 1 50.0 48Z" fill="#fff"/><path d="M66.3 25H82.7V48A8.17 7 0 0 1 66.3 48Z" fill="#ff4438"/><path d="M82.7 25H93Q99 25 99 31V48A8.17 7 0 0 1 82.7 48Z" fill="#fff"/><path d="M1 36H99V48A8.17 7 0 0 1 82.7 48A8.17 7 0 0 1 66.3 48A8.17 7 0 0 1 50.0 48A8.17 7 0 0 1 33.7 48A8.17 7 0 0 1 17.3 48A8.17 7 0 0 1 1.0 48Z" fill="#000" opacity=".13"/></symbol>
+    <symbol id="fries" viewBox="0 0 100 100"><path d="M24 60L17 22M36 58L33 10M49 58L51 18M61 58L67 8M75 60L84 24" stroke="#ffd91a" stroke-width="12" stroke-linecap="square"/><path d="M42 58L43 26M57 58L58 30" stroke="#ffb92e" stroke-width="9" stroke-linecap="square"/><path d="M12 42Q50 66 88 42L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#ff4438"/><path d="M18 78Q50 88 82 78L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#000" opacity=".17"/></symbol>
+    <symbol id="kitchen" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="8" fill="#8b8f9b"/><rect x="7" y="7" width="86" height="86" rx="4" fill="#2d4a6b"/><path d="M7 22H93" stroke="#b9bcc4" stroke-width="4"/><path d="M20 23V31M37 23V29M80 23V30" stroke="#b9bcc4" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="37" r="6.5" fill="#b9bcc4"/><path d="M31 29H43V36Q43 40 37 40Q31 40 31 36Z" fill="#ff8a1f"/><path d="M74 30H86L84 40H76Z" fill="#ffd91a"/><g transform="translate(50 33) scale(.28)"><path d="M24 60L17 22M36 58L33 10M49 58L51 18M61 58L67 8M75 60L84 24" stroke="#ffd91a" stroke-width="12" stroke-linecap="square"/><path d="M42 58L43 26M57 58L58 30" stroke="#ffb92e" stroke-width="9" stroke-linecap="square"/><path d="M12 42Q50 66 88 42L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#ff4438"/><path d="M18 78Q50 88 82 78L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#000" opacity=".17"/></g><path d="M20 54H64L61 68Q60 71 57 71H27Q24 71 23 68Z" fill="#0b0d14"/><path d="M63 58H79" stroke="#0b0d14" stroke-width="5" stroke-linecap="round"/><path d="M7 71H93V89Q93 93 89 93H11Q7 93 7 89Z" fill="#b9bcc4"/><path d="M7 71H93V76H7Z" fill="#fff"/><circle cx="22" cy="84" r="4" fill="#24262d"/><circle cx="35" cy="84" r="4" fill="#24262d"/><circle cx="78" cy="84" r="4" fill="#ff4438"/></symbol>
+    <symbol id="mail" viewBox="0 0 100 100"><rect x="5" y="18" width="90" height="64" rx="8" fill="#fff"/><path d="M9 76L38 50M91 76L62 50" stroke="#b9bcc4" stroke-width="5" stroke-linecap="round"/><path d="M9 24L50 58L91 24" fill="none" stroke="#b9bcc4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="menu" viewBox="0 0 100 100"><path d="M20 4H80Q88 4 88 12V88Q88 96 80 96H20Q12 96 12 88V12Q12 4 20 4Z" fill="#fff"/><path d="M12 28V12Q12 4 20 4H80Q88 4 88 12V28Z" fill="#ff4438"/><path d="M38.7 23.1Q37 23.1 37 22.7L36.6 15.1L34.3 22.8Q34.2 23 33 23Q31.8 23 31.7 22.8L29.3 15L29.1 22.6Q29 22.9 28.3 23Q27.6 23.1 27.2 23.1Q26.7 23.1 26.3 23Q25.3 22.9 25.4 22.5L25.8 10.2Q25.8 9.7 28.1 9.7Q28.8 9.7 29.8 9.8Q30.8 9.9 30.9 10.2L33 16.2L34.9 10.2Q35.1 9.7 37.5 9.7Q38.2 9.7 39.2 9.8Q40.2 9.9 40.2 10.2L40.7 22.7Q40.7 22.9 40 23Q39.2 23.1 38.7 23.1ZM48.8 15Q49.1 15 49.1 16.4Q49.1 16.8 49 17.3Q48.9 17.8 48.7 17.8H46.3V19.7H49.8Q50.1 19.7 50.2 20.6Q50.3 20.9 50.3 21.3Q50.3 21.8 50.2 22.4Q50.1 23.1 49.8 23.1H43.3Q42.6 23.1 42.6 22.5V10.2Q42.6 9.8 43 9.8H49.8Q50.2 9.8 50.2 11.4Q50.2 13.1 49.8 13.1H46.3V15ZM62.4 22.6Q62.4 23 60.6 23Q58.8 23 58.6 22.7L55.5 16.8V22.7Q55.5 23.1 53.7 23.1Q51.9 23.1 51.9 22.7V10Q51.9 9.7 53.5 9.7Q54 9.7 54.8 9.8Q55.6 9.9 55.8 10.2L58.8 16.1V10.1Q58.8 9.8 60.6 9.8Q62.4 9.8 62.4 10.1ZM70.5 10.1Q70.5 9.8 72.5 9.8Q74.6 9.8 74.6 10.1V18.9Q74.6 20.8 73.2 22Q71.8 23.2 69.4 23.2Q66.9 23.2 65.4 22Q63.9 20.7 63.9 18.6V10.1Q63.9 9.8 65.9 9.8Q68 9.8 68 10.1V18.7Q68 19.1 68.4 19.3Q68.8 19.6 69.3 19.6Q69.7 19.6 70.1 19.3Q70.5 19.1 70.5 18.7Z" fill="#fff"/><g transform="translate(19 34) scale(.25)"><path d="M10 72H90V80Q90 94 76 94H24Q10 94 10 80Z" fill="#cf8a48"/><path d="M10 80Q50 90 90 80Q90 94 76 94H24Q10 94 10 80Z" fill="#000" opacity=".17"/><rect x="6" y="59" width="88" height="17" rx="8.5" fill="#8f4a1c"/><path d="M10 55H90L74 60L62 71L49 60Z" fill="#ffd91a"/><path d="M9 52Q16 60 23 52T37 52T51 52T65 52T79 52T91 52" fill="none" stroke="#4fdc6b" stroke-width="10" stroke-linecap="round"/><path d="M8 46C8 20 27 7 50 7C73 7 92 20 92 46Q92 49 88 49H12Q8 49 8 46Z" fill="#cf8a48"/><path d="M8.5 38Q50 48 91.5 38Q92 42 92 46Q92 49 88 49H12Q8 49 8 46Q8 42 8.5 38Z" fill="#000" opacity=".13"/><path d="M41 19L46 17M58 25L63 26M72 21L76 24M46 32L51 31M72 35L76 34" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 33C21 24 26 19 32 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></g><g transform="translate(19 65) scale(.25)"><path d="M24 60L17 22M36 58L33 10M49 58L51 18M61 58L67 8M75 60L84 24" stroke="#ffd91a" stroke-width="12" stroke-linecap="square"/><path d="M42 58L43 26M57 58L58 30" stroke="#ffb92e" stroke-width="9" stroke-linecap="square"/><path d="M12 42Q50 66 88 42L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#ff4438"/><path d="M18 78Q50 88 82 78L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#000" opacity=".17"/></g><path d="M53 43H78M53 52H68M53 74H78M53 83H68" stroke="#b9bcc4" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="order" viewBox="0 0 100 100"><path d="M8 8H92V70L70 92H8Z" fill="#fff"/><path d="M92 70H70V92Z" fill="#b9bcc4"/><g transform="translate(17 25) scale(.28)"><path d="M10 72H90V80Q90 94 76 94H24Q10 94 10 80Z" fill="#cf8a48"/><path d="M10 80Q50 90 90 80Q90 94 76 94H24Q10 94 10 80Z" fill="#000" opacity=".17"/><rect x="6" y="59" width="88" height="17" rx="8.5" fill="#8f4a1c"/><path d="M10 55H90L74 60L62 71L49 60Z" fill="#ffd91a"/><path d="M9 52Q16 60 23 52T37 52T51 52T65 52T79 52T91 52" fill="none" stroke="#4fdc6b" stroke-width="10" stroke-linecap="round"/><path d="M8 46C8 20 27 7 50 7C73 7 92 20 92 46Q92 49 88 49H12Q8 49 8 46Z" fill="#cf8a48"/><path d="M8.5 38Q50 48 91.5 38Q92 42 92 46Q92 49 88 49H12Q8 49 8 46Q8 42 8.5 38Z" fill="#000" opacity=".13"/><path d="M41 19L46 17M58 25L63 26M72 21L76 24M46 32L51 31M72 35L76 34" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 33C21 24 26 19 32 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></g><g transform="translate(17 57) scale(.28)"><path d="M24 60L17 22M36 58L33 10M49 58L51 18M61 58L67 8M75 60L84 24" stroke="#ffd91a" stroke-width="12" stroke-linecap="square"/><path d="M42 58L43 26M57 58L58 30" stroke="#ffb92e" stroke-width="9" stroke-linecap="square"/><path d="M12 42Q50 66 88 42L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#ff4438"/><path d="M18 78Q50 88 82 78L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#000" opacity=".17"/></g><path d="M55 35H79M55 46H70M55 67H65M55 78H62" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="12" r="8" fill="#ff4438"/></symbol>
+    <symbol id="page" viewBox="0 0 100 100"><rect x="4" y="8" width="92" height="84" rx="10" fill="#fff"/><path d="M4 28V18Q4 8 14 8H86Q96 8 96 18V28Z" fill="#b9bcc4"/><circle cx="15" cy="18" r="4" fill="#ff4438"/><circle cx="27" cy="18" r="4" fill="#ffd91a"/><circle cx="39" cy="18" r="4" fill="#4fdc6b"/><rect x="49" y="13" width="41" height="10" rx="5" fill="#fff"/><rect x="12" y="36" width="76" height="12" rx="5" fill="#42d9ff"/><path d="M15 60H42M15 70H42M15 80H33" stroke="#b9bcc4" stroke-width="5" stroke-linecap="round"/><use href="#duck" x="48" y="51" width="38" height="37.4"/></symbol>
+    <symbol id="pizza" viewBox="0 0 100 100"><path d="M11 27C34 14 66 14 89 27L53 93Q50 98 47 93Z" fill="#ffd91a"/><path d="M75 20L89 27L53 93Q50 98 47 93Z" fill="#000" opacity=".13"/><path d="M12 26C35 13 65 13 88 26" fill="none" stroke="#cf8a48" stroke-width="16" stroke-linecap="round"/><path d="M13 22C35 10 57 10 74 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/><circle cx="37" cy="43" r="9" fill="#ff4438"/><circle cx="63" cy="42" r="8" fill="#ff4438"/><circle cx="50" cy="66" r="8" fill="#ff4438"/></symbol>
+    <symbol id="tray" viewBox="0 0 220 50"><ellipse cx="110" cy="28" rx="106" ry="20" fill="#8b8f9b"/><ellipse cx="110" cy="21" rx="106" ry="18" fill="#fff"/><ellipse cx="110" cy="20" rx="82" ry="11" fill="#b9bcc4"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what are requests and responses?">
+
+  <section id="card-1" class="card">
+    <h1>The duck wants fries</h1>
+    <svg class="scene" viewBox="0 0 400 250" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="-8" y="26" width="161" height="161"/></g><use href="#counter" x="3" y="151" width="154" height="92"/><use href="#kitchen" x="249" y="37" width="151" height="170"/><g class="out"><use href="#arrow" x="160" y="70" width="80" height="54"/></g><g class="send"><rect x="167" y="15" width="66" height="72" rx="8" fill="white"/><use href="#fries" x="175" y="25" width="50" height="50"/></g><g class="result"><rect x="267" y="110" width="68" height="76" rx="7" fill="white"/><use href="#fries" x="275" y="120" width="52" height="52"/></g>
+    </svg>
+    <button class="action-btn action">Order</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-2" class="card">
+    <h2>Response = the answer that comes back</h2>
+    <svg class="scene" viewBox="0 0 400 250" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="-8" y="26" width="161" height="161"/></g><use href="#counter" x="3" y="151" width="154" height="92"/><g transform="translate(400 0) scale(-1 1)"><use href="#chef" x="-2" y="15" width="156" height="156"/></g><g class="back"><g transform="translate(400 0) scale(-1 1)"><use href="#arrow" x="160" y="130" width="80" height="54"/></g></g><g class="cook"><use href="#fries" x="270" y="111" width="85" height="85"/></g><g class="receive"><use href="#fries" x="158" y="138" width="84" height="84"/><use href="#tray" x="147" y="184" width="106" height="52"/></g><g class="result"><use href="#fries" x="60" y="101" width="83" height="83"/><use href="#tray" x="48" y="147" width="107" height="51"/></g>
+    </svg>
+    <button class="action-btn action">Prepare</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3" class="card">
+    <h2>What would you like?</h2>
+    <div class="things">
+      <button class="thing choice" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burger" x="0" y="0" width="100" height="100"/></svg><b>Burger</b></button>
+      <button class="thing choice" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#fries" x="0" y="0" width="100" height="100"/></svg><b>Fries</b></button>
+      <button class="thing choice" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pizza" x="0" y="0" width="100" height="100"/></svg><b>Pizza</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 235" aria-hidden="true">
+      <g class="before"><g class="hopper"><use href="#duck" x="-8" y="26" width="161" height="161"/></g><use href="#counter" x="3" y="151" width="154" height="92"/><g transform="translate(400 0) scale(-1 1)"><use href="#chef" x="-2" y="15" width="156" height="156"/></g><g class="out"><use href="#arrow" x="160" y="70" width="80" height="54"/></g><g class="back"><g transform="translate(400 0) scale(-1 1)"><use href="#arrow" x="160" y="130" width="80" height="54"/></g></g></g><g class="option option-0"><g class="hopper"><use href="#duck" x="-8" y="26" width="161" height="161"/></g><use href="#counter" x="3" y="151" width="154" height="92"/><g transform="translate(400 0) scale(-1 1)"><use href="#chef" x="-2" y="15" width="156" height="156"/></g><g class="out"><use href="#arrow" x="160" y="70" width="80" height="54"/></g><g class="back"><g transform="translate(400 0) scale(-1 1)"><use href="#arrow" x="160" y="130" width="80" height="54"/></g></g><g class="send"><rect x="167" y="15" width="66" height="72" rx="8" fill="white"/><use href="#burger" x="175" y="25" width="50" height="50"/></g><g class="receive"><use href="#burger" x="158" y="138" width="84" height="84"/><use href="#tray" x="147" y="184" width="106" height="52"/></g><g class="result"><use href="#burger" x="60" y="101" width="83" height="83"/></g></g><g class="option option-1"><g class="hopper"><use href="#duck" x="-8" y="26" width="161" height="161"/></g><use href="#counter" x="3" y="151" width="154" height="92"/><g transform="translate(400 0) scale(-1 1)"><use href="#chef" x="-2" y="15" width="156" height="156"/></g><g class="out"><use href="#arrow" x="160" y="70" width="80" height="54"/></g><g class="back"><g transform="translate(400 0) scale(-1 1)"><use href="#arrow" x="160" y="130" width="80" height="54"/></g></g><g class="send"><rect x="167" y="15" width="66" height="72" rx="8" fill="white"/><use href="#fries" x="175" y="25" width="50" height="50"/></g><g class="receive"><use href="#fries" x="158" y="138" width="84" height="84"/><use href="#tray" x="147" y="184" width="106" height="52"/></g><g class="result"><use href="#fries" x="60" y="101" width="83" height="83"/></g></g><g class="option option-2"><g class="hopper"><use href="#duck" x="-8" y="26" width="161" height="161"/></g><use href="#counter" x="3" y="151" width="154" height="92"/><g transform="translate(400 0) scale(-1 1)"><use href="#chef" x="-2" y="15" width="156" height="156"/></g><g class="out"><use href="#arrow" x="160" y="70" width="80" height="54"/></g><g class="back"><g transform="translate(400 0) scale(-1 1)"><use href="#arrow" x="160" y="130" width="80" height="54"/></g></g><g class="send"><rect x="167" y="15" width="66" height="72" rx="8" fill="white"/><use href="#pizza" x="175" y="25" width="50" height="50"/></g><g class="receive"><use href="#pizza" x="158" y="138" width="84" height="84"/><use href="#tray" x="147" y="184" width="106" height="52"/></g><g class="result"><use href="#pizza" x="60" y="101" width="83" height="83"/></g></g>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4" class="card">
+    <h2>GET or POST?</h2>
+    <svg class="scene" viewBox="0 0 400 240" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="-8" y="26" width="161" height="161"/></g><use href="#counter" x="3" y="151" width="154" height="92"/><g transform="translate(400 0) scale(-1 1)"><use href="#chef" x="-2" y="15" width="156" height="156"/></g><g class="option option-0"><g class="out"><use href="#arrow" x="160" y="70" width="80" height="54"/></g><g class="back"><g transform="translate(400 0) scale(-1 1)"><use href="#arrow" x="160" y="130" width="80" height="54"/></g></g><g class="send"><use href="#mail" x="166" y="19" width="68" height="68"/></g><g class="receive"><use href="#menu" x="158" y="138" width="84" height="84"/></g><g class="result"><use href="#menu" x="84" y="106" width="77" height="77"/></g><text class="number-word" x="291" y="238" font-size="29" style="fill:var(--accent)">GET /menu</text></g><g class="option option-1"><g class="out"><use href="#arrow" x="160" y="70" width="80" height="54"/></g><g class="send"><use href="#order" x="166" y="19" width="68" height="68"/></g><g class="result"><use href="#order" x="266" y="126" width="75" height="75"/></g><text class="number-word" x="283" y="238" font-size="29" style="fill:var(--accent)">POST /orders</text></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">GET</button>
+      <button data-side="1" aria-pressed="false">POST</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5" class="card box-closed">
+    <h2>The browser receives a page. What arrived?</h2>
+    <svg class="scene" viewBox="-80 -40 560 426" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g class="flying-thing"><use href="#page" x="-30" y="76" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#mail" x="66" y="-36" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#tray" x="314" y="66" width="118" height="118"/></g>
+      <use href="#box-front"/>
+      <text class="number-word ink" x="203" y="323" font-size="42">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers">
+      <button id="right-answer" data-feedback="Right! The server sent it back.">Response</button>
+      <button data-feedback="Nope. The request went out first.">Request</button>
+    </div>
+    <p id="card-5-text" aria-live="polite"></p>
+  </section>
+
+  <section id="card-6" class="card">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#mail" x="161" y="276" width="66" height="66"/>
+    </svg>
+    <h2>Request asks. Response answers.</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../status-codes/index.html">Next: What are status codes?</a>
+      <button id="play-again">Play again</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>
